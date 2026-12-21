@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SK RESTAURANT - Enjoy delicious South Indian, North Indian and Chinese food in a friendly, family-style setting.">
+    <meta name="keywords" content="SK Restaurant, Indian food, South Indian, North Indian, Chinese, Maharashtra restaurant">
+    <meta name="author" content="SK Restaurant">
+    <title>SK RESTAURANT - A Perfect Place for Delicious Food</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --maroon: #7a1f1f;
+            --maroon-dark: #561414;
+            --saffron: #e8a317;
+            --cream: #fff8ec;
+            --sand: #f6e8cf;
+            --ink: #2b1a14;
+            --muted: #6e5a50;
+            --green: #2e7d32;
+            --red: #c62828;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+
+        body {
+            font-family: 'Poppins', Arial, sans-serif;
+            background: var(--cream);
+            color: var(--ink);
+            line-height: 1.7;
+        }
+
+        h1, h2, h3, h4 { font-family: 'Playfair Display', Georgia, serif; line-height: 1.25; }
+
+        a { color: inherit; text-decoration: none; }
+
+        .container { width: min(1120px, 92%); margin: 0 auto; }
+
+        /* ---------- Top navigation ---------- */
+        .topbar {
+            position: sticky; top: 0; z-index: 100;
+            background: var(--maroon-dark);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, .25);
+        }
+        .topbar .container {
+            display: flex; flex-wrap: wrap; align-items: center;
+            justify-content: space-between; gap: 6px 20px; padding: 10px 0;
+        }
+        .logo {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.5rem; font-weight: 700; color: var(--saffron); letter-spacing: 1px;
+        }
+        .topbar nav ul { list-style: none; display: flex; flex-wrap: wrap; gap: 4px; }
+        .topbar nav a {
+            display: block; padding: 7px 14px; border-radius: 30px;
+            color: #fff; font-size: .92rem; font-weight: 500; transition: .2s;
+        }
+        .topbar nav a:hover { background: var(--saffron); color: var(--ink); }
+
+        /* ---------- Hero ---------- */
+        .hero {
+            background:
+                linear-gradient(rgba(60, 12, 12, .82), rgba(60, 12, 12, .88)),
+                radial-gradient(circle at 20% 20%, #b5361d 0, transparent 50%),
+                radial-gradient(circle at 80% 70%, #e8a317 0, transparent 45%),
+                var(--maroon);
+            color: #fff; text-align: center; padding: 90px 0 100px;
+        }
+        .hero .eyebrow {
+            display: inline-block; letter-spacing: 3px; font-size: .8rem; text-transform: uppercase;
+            color: var(--saffron); border: 1px solid var(--saffron);
+            padding: 5px 16px; border-radius: 30px; margin-bottom: 20px;
+        }
+        .hero h1 { font-size: clamp(2.6rem, 7vw, 4.6rem); letter-spacing: 2px; }
+        .hero .tagline {
+            font-family: 'Playfair Display', Georgia, serif; font-style: italic;
+            font-size: clamp(1.1rem, 3vw, 1.6rem); color: var(--saffron); margin: 8px 0 22px;
+        }
+        .hero p.intro { max-width: 680px; margin: 0 auto 32px; color: #f3e3d2; }
+        .btn {
+            display: inline-block; padding: 12px 30px; border-radius: 40px;
+            font-weight: 600; margin: 5px; transition: .25s;
+        }
+        .btn-primary { background: var(--saffron); color: var(--ink); }
+        .btn-primary:hover { background: #fff; transform: translateY(-2px); }
+        .btn-outline { border: 2px solid #fff; color: #fff; }
+        .btn-outline:hover { background: #fff; color: var(--maroon); transform: translateY(-2px); }
+
+        /* ---------- Sections ---------- */
+        section { padding: 80px 0; }
+        .section-title { text-align: center; margin-bottom: 44px; }
+        .section-title h2 { font-size: clamp(1.9rem, 4vw, 2.6rem); color: var(--maroon); }
+        .section-title h2::after {
+            content: ""; display: block; width: 70px; height: 4px; margin: 12px auto 0;
+            background: var(--saffron); border-radius: 4px;
+        }
+        .section-title p { color: var(--muted); margin-top: 12px; }
+
+        /* ---------- Welcome ---------- */
+        .welcome { background: #fff; }
+        .welcome .lead { max-width: 820px; margin: 0 auto 50px; text-align: center; font-size: 1.05rem; }
+        .welcome .lead p + p { margin-top: 14px; }
+
+        .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 20px; }
+        .card {
+            background: var(--cream); border-radius: 16px; padding: 28px 20px; text-align: center;
+            border-bottom: 4px solid var(--saffron); box-shadow: 0 6px 18px rgba(122, 31, 31, .08);
+            transition: .25s;
+        }
+        .card:hover { transform: translateY(-6px); box-shadow: 0 12px 26px rgba(122, 31, 31, .16); }
+        .card .icon { font-size: 2.3rem; display: block; margin-bottom: 8px; }
+        .card h3 { font-size: 1.1rem; color: var(--maroon); margin-bottom: 6px; }
+        .card p { font-size: .88rem; color: var(--muted); }
+
+        /* ---------- Menu ---------- */
+        .menu { background: var(--cream); }
+        .menu-category { margin-bottom: 56px; }
+        .menu-category > h3 {
+            font-size: 1.6rem; color: #fff; background: var(--maroon);
+            padding: 14px 24px; border-radius: 14px 14px 0 0;
+            display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+        }
+        .menu-category > h3 .num {
+            background: var(--saffron); color: var(--ink); width: 36px; height: 36px; border-radius: 50%;
+            display: inline-flex; align-items: center; justify-content: center;
+            font-family: 'Poppins', sans-serif; font-size: 1rem; font-weight: 600;
+        }
+        .sub-heading {
+            font-family: 'Poppins', sans-serif; font-size: 1rem; font-weight: 600;
+            padding: 10px 24px; background: #fff; border-left: 6px solid var(--green);
+            display: flex; align-items: center; gap: 10px;
+        }
+        .sub-heading.nonveg { border-left-color: var(--red); }
+        .dot {
+            width: 16px; height: 16px; border: 2px solid var(--green); border-radius: 3px;
+            display: inline-block; position: relative;
+        }
+        .dot::after {
+            content: ""; position: absolute; inset: 2px; border-radius: 50%; background: var(--green);
+        }
+        .dot.nonveg { border-color: var(--red); }
+        .dot.nonveg::after { background: var(--red); }
+
+        .table-wrap { overflow-x: auto; background: #fff; border-radius: 0 0 14px 14px; box-shadow: 0 6px 18px rgba(0, 0, 0, .07); margin-bottom: 4px; }
+        table.menu-table { width: 100%; border-collapse: collapse; min-width: 620px; }
+        .menu-table thead th {
+            background: var(--sand); color: var(--maroon-dark); text-align: left;
+            padding: 12px 16px; font-size: .88rem; text-transform: uppercase; letter-spacing: .6px;
+        }
+        .menu-table td { padding: 14px 16px; border-top: 1px solid #f0e3cd; vertical-align: top; font-size: .93rem; }
+        .menu-table tbody tr:nth-child(even) { background: #fffbf3; }
+        .menu-table tbody tr:hover { background: #fdf0d3; }
+        .menu-table td:first-child { text-align: center; color: var(--muted); width: 70px; }
+        .menu-table td:nth-child(2) { font-weight: 600; color: var(--maroon); width: 22%; }
+        .menu-table td:last-child { text-align: right; font-weight: 600; white-space: nowrap; width: 90px; color: var(--ink); }
+        .menu-table th:last-child { text-align: right; }
+        .menu-table th:first-child { text-align: center; }
+
+        /* ---------- About ---------- */
+        .about { background: #fff; }
+        .about-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 26px; }
+        .about-card {
+            background: var(--cream); padding: 28px; border-radius: 16px; border-left: 5px solid var(--maroon);
+        }
+        .about-card h3 { color: var(--maroon); font-size: 1.25rem; margin-bottom: 8px; }
+        .about-card p { color: var(--muted); font-size: .95rem; }
+
+        /* ---------- Specialities ---------- */
+        .specialities {
+            background: linear-gradient(135deg, var(--maroon-dark), var(--maroon)); color: #fff;
+        }
+        .specialities .section-title h2 { color: #fff; }
+        .specialities .section-title p { color: #f3e3d2; }
+        .spec-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 22px; }
+        .spec {
+            background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .18);
+            border-radius: 16px; padding: 26px; transition: .25s;
+        }
+        .spec:hover { background: rgba(255, 255, 255, .15); transform: translateY(-4px); }
+        .spec .icon { font-size: 2rem; }
+        .spec h3 { color: var(--saffron); font-size: 1.2rem; margin: 6px 0; }
+        .spec p { font-size: .92rem; color: #f3e3d2; }
+
+        /* ---------- Gallery ---------- */
+        .gallery { background: var(--cream); }
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+        .gallery-grid figure {
+            background: #fff; border-radius: 16px; overflow: hidden;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, .1); transition: .25s;
+        }
+        .gallery-grid figure:hover { transform: translateY(-6px) scale(1.01); }
+        .gallery-grid img { width: 100%; height: 190px; object-fit: cover; display: block; background: var(--sand); }
+        .gallery-grid figcaption { padding: 12px; text-align: center; font-weight: 600; color: var(--maroon); }
+
+        /* ---------- Contact ---------- */
+        .contact { background: #fff; }
+        .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 22px; }
+        .contact-card {
+            background: var(--cream); border-radius: 16px; padding: 28px 22px; text-align: center;
+            border-top: 4px solid var(--saffron);
+        }
+        .contact-card .icon { font-size: 2rem; }
+        .contact-card h3 { color: var(--maroon); font-size: 1.15rem; margin: 6px 0; }
+        .contact-card p, .contact-card a { color: var(--muted); font-size: .95rem; }
+        .contact-card a:hover { color: var(--maroon); text-decoration: underline; }
+        .welcome-note { text-align: center; margin-top: 36px; font-style: italic; color: var(--muted); }
+
+        /* ---------- Footer ---------- */
+        footer { background: var(--ink); color: #e6d5c4; padding: 60px 0 22px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 30px; margin-bottom: 36px; }
+        footer h3 { color: var(--saffron); font-size: 1.5rem; margin-bottom: 8px; }
+        footer h4 { color: #fff; font-size: 1.1rem; margin-bottom: 12px; }
+        footer ul { list-style: none; }
+        footer li { margin-bottom: 6px; }
+        footer a:hover { color: var(--saffron); }
+        footer p { font-size: .92rem; }
+        .thanks {
+            text-align: center; border-top: 1px solid rgba(255, 255, 255, .15);
+            padding: 26px 10px 18px; font-family: 'Playfair Display', Georgia, serif;
+            font-size: 1.15rem; color: #fff;
+        }
+        .copyright { text-align: center; font-size: .82rem; color: #a99886; }
+
+        @media (max-width: 640px) {
+            section { padding: 56px 0; }
+            .hero { padding: 64px 0 72px; }
+            .topbar .container { justify-content: center; }
+            .menu-category > h3 { font-size: 1.3rem; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ===================== NAVIGATION ===================== -->
+    <header class="topbar">
+        <div class="container">
+            <a href="#home" class="logo">SK RESTAURANT</a>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#menu">Menu</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#contact">Contact Us</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- ===================== HERO ===================== -->
+        <section class="hero" id="home" style="padding-bottom:100px;">
+            <div class="container">
+                <span class="eyebrow">Indian &bull; Chinese &bull; Family Dining</span>
+                <h1>SK RESTAURANT</h1>
+                <p class="tagline">"A Perfect Place for Delicious Food"</p>
+                <p class="intro">
+                    Step in, take a seat and let us look after you. From crisp golden dosas to rich, slow-cooked curries
+                    and sizzling Chinese favourites, every plate at SK Restaurant is made with care.
+                </p>
+                <a href="#menu" class="btn btn-primary">View Our Menu</a>
+                <a href="#contact" class="btn btn-outline">Find Us</a>
+            </div>
+        </section>
+
+        <!-- ===================== WELCOME ===================== -->
+        <section class="welcome" id="welcome">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Welcome to SK Restaurant</h2>
+                </div>
+                <article class="lead">
+                    <p>
+                        Whether it is a quick lunch, a family dinner or a get-together with friends, SK Restaurant is the
+                        place to enjoy good Indian and Chinese food. We cook the kind of food people grow up loving: soft
+                        idlis with hot sambar, buttery North Indian gravies, fragrant biryanis and Chinese noodles tossed
+                        on a high flame.
+                    </p>
+                    <p>
+                        We buy our vegetables, meat and spices fresh and prepare everything in our own kitchen, so the
+                        flavours you taste are honest and true to tradition. Our team believes in warm, attentive service,
+                        so that families, friends and food lovers can feel completely at home. Come hungry, leave happy.
+                    </p>
+                </article>
+
+                <div class="cards">
+                    <div class="card">
+                        <span class="icon">🍳</span>
+                        <h3>Freshly Prepared Food</h3>
+                        <p>Every dish is cooked to order, never reheated from yesterday.</p>
+                    </div>
+                    <div class="card">
+                        <span class="icon">🌶️</span>
+                        <h3>Authentic Indian Taste</h3>
+                        <p>Traditional recipes and house-ground spice blends.</p>
+                    </div>
+                    <div class="card">
+                        <span class="icon">🥬</span>
+                        <h3>Quality Ingredients</h3>
+                        <p>Fresh vegetables, good oil, quality rice and carefully selected meat.</p>
+                    </div>
+                    <div class="card">
+                        <span class="icon">👨‍👩‍👧‍👦</span>
+                        <h3>Family-Friendly Environment</h3>
+                        <p>A clean, relaxed space where all ages are welcome.</p>
+                    </div>
+                    <div class="card">
+                        <span class="icon">😊</span>
+                        <h3>Friendly Customer Service</h3>
+                        <p>A smiling team that is happy to help you choose.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== MENU ===================== -->
+        <section class="menu" id="menu">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Our Food Menu</h2>
+                    <p>All prices are in Indian Rupees (&#8377;). Please ask our staff about spice levels and special requests.</p>
+                </div>
+
+                <!-- Category 1 -->
+                <article class="menu-category" id="south-veg">
+                    <h3><span class="num">1</span> South Indian Food &ndash; Vegetarian</h3>
+                    <div class="sub-heading"><span class="dot"></span> Pure Vegetarian</div>
+                    <div class="table-wrap">
+                        <table class="menu-table">
+                            <thead>
+                                <tr><th>Sr. No.</th><th>Dish Name</th><th>Food Description</th><th>Price</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>1</td><td>Plain Dosa</td><td>A thin, crisp golden dosa made from fermented rice and lentil batter, served with coconut chutney and sambar.</td><td>&#8377;70</td></tr>
+                                <tr><td>2</td><td>Masala Dosa</td><td>Crispy dosa folded around a soft filling of spiced potato, onion and curry leaves.</td><td>&#8377;95</td></tr>
+                                <tr><td>3</td><td>Mysore Masala Dosa</td><td>A Mysore-style dosa with a fiery red chutney spread inside, filled with potato masala.</td><td>&#8377;110</td></tr>
+                                <tr><td>4</td><td>Idli Sambar</td><td>Three soft, steamed rice idlis served with hot lentil sambar and fresh chutneys.</td><td>&#8377;60</td></tr>
+                                <tr><td>5</td><td>Medu Vada</td><td>Crunchy outside, fluffy inside. Urad dal doughnuts with black pepper and green chilli, served with sambar.</td><td>&#8377;70</td></tr>
+                                <tr><td>6</td><td>Rava Dosa</td><td>A lacy, extra-crisp dosa made from semolina, with onions, cashews and cumin.</td><td>&#8377;90</td></tr>
+                                <tr><td>7</td><td>Onion Uttapam</td><td>A thick, soft pancake topped with chopped onion, green chilli and coriander.</td><td>&#8377;90</td></tr>
+                                <tr><td>8</td><td>Vegetable Uttapam</td><td>Uttapam loaded with carrot, tomato, capsicum and onion, cooked until lightly browned.</td><td>&#8377;105</td></tr>
+                                <tr><td>9</td><td>Pongal</td><td>Comforting rice and moong dal cooked with ghee, pepper and cumin. A traditional South Indian breakfast.</td><td>&#8377;80</td></tr>
+                                <tr><td>10</td><td>South Indian Meals</td><td>A full banana-leaf style meal with rice, sambar, rasam, two vegetable curries, poriyal, curd, papad and pickle.</td><td>&#8377;160</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+
+                <!-- Category 2 -->
+                <article class="menu-category" id="south-nonveg">
+                    <h3><span class="num">2</span> South Indian Food &ndash; Non-Vegetarian</h3>
+                    <div class="sub-heading nonveg"><span class="dot nonveg"></span> Non-Vegetarian</div>
+                    <div class="table-wrap">
+                        <table class="menu-table">
+                            <thead>
+                                <tr><th>Sr. No.</th><th>Dish Name</th><th>Food Description</th><th>Price</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>1</td><td>Chicken Chettinad</td><td>Tender chicken in a bold, peppery Chettinad masala made with freshly roasted spices and coconut.</td><td>&#8377;260</td></tr>
+                                <tr><td>2</td><td>Chicken Biryani</td><td>Long-grain basmati layered with marinated chicken, saffron and fried onions, slow cooked on dum.</td><td>&#8377;230</td></tr>
+                                <tr><td>3</td><td>Mutton Biryani</td><td>Juicy mutton pieces cooked with aromatic rice and whole spices until every grain is rich in flavour.</td><td>&#8377;320</td></tr>
+                                <tr><td>4</td><td>Kerala Chicken Curry</td><td>Home-style chicken curry simmered with coconut milk, curry leaves and Kerala spices.</td><td>&#8377;250</td></tr>
+                                <tr><td>5</td><td>Fish Curry</td><td>Fresh fish cooked in a tangy tamarind and coconut gravy, best enjoyed with steamed rice.</td><td>&#8377;280</td></tr>
+                                <tr><td>6</td><td>Fish Fry</td><td>Fish steaks marinated in red chilli and ginger-garlic, shallow fried until crisp at the edges.</td><td>&#8377;270</td></tr>
+                                <tr><td>7</td><td>Egg Dosa</td><td>A hot dosa spread with a layer of beaten egg, black pepper and onion. Simple and filling.</td><td>&#8377;110</td></tr>
+                                <tr><td>8</td><td>Chicken 65</td><td>Spicy, deep-fried chicken bites tossed with curry leaves, chilli and yogurt-based marinade.</td><td>&#8377;220</td></tr>
+                                <tr><td>9</td><td>Prawn Masala</td><td>Juicy prawns cooked in a thick onion-tomato masala with coastal spices.</td><td>&#8377;330</td></tr>
+                                <tr><td>10</td><td>Andhra Chicken Fry</td><td>Andhra-style dry chicken fry with plenty of red chilli, garlic and curry leaves for those who like it hot.</td><td>&#8377;270</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+
+                <!-- Category 3 -->
+                <article class="menu-category" id="north-veg">
+                    <h3><span class="num">3</span> North Indian Food &ndash; Vegetarian</h3>
+                    <div class="sub-heading"><span class="dot"></span> Pure Vegetarian</div>
+                    <div class="table-wrap">
+                        <table class="menu-table">
+                            <thead>
+                                <tr><th>Sr. No.</th><th>Dish Name</th><th>Food Description</th><th>Price</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>1</td><td>Paneer Butter Masala</td><td>Soft paneer cubes in a creamy, mildly sweet tomato and butter gravy. A favourite with every age group.</td><td>&#8377;220</td></tr>
+                                <tr><td>2</td><td>Shahi Paneer</td><td>Paneer in a royal gravy of cashew, cream and mild spices, finished with a touch of saffron.</td><td>&#8377;230</td></tr>
+                                <tr><td>3</td><td>Dal Makhani</td><td>Black lentils and kidney beans simmered overnight with butter and cream until rich and velvety.</td><td>&#8377;190</td></tr>
+                                <tr><td>4</td><td>Chole Bhature</td><td>Spicy chickpea curry served with two large, fluffy deep-fried bhature, onion and pickle.</td><td>&#8377;140</td></tr>
+                                <tr><td>5</td><td>Aloo Paratha</td><td>Whole wheat paratha stuffed with spiced mashed potato, cooked on the tawa and served with curd and butter.</td><td>&#8377;90</td></tr>
+                                <tr><td>6</td><td>Gobi Paratha</td><td>Crisp, flaky paratha filled with grated cauliflower, green chilli and coriander.</td><td>&#8377;100</td></tr>
+                                <tr><td>7</td><td>Mix Vegetable</td><td>Seasonal vegetables cooked in a light onion-tomato masala, simple and wholesome.</td><td>&#8377;170</td></tr>
+                                <tr><td>8</td><td>Palak Paneer</td><td>Fresh spinach puree cooked with garlic and soft paneer cubes. Nutritious and full of flavour.</td><td>&#8377;210</td></tr>
+                                <tr><td>9</td><td>Jeera Rice</td><td>Fragrant basmati rice tempered with cumin seeds and ghee. Goes well with any gravy.</td><td>&#8377;120</td></tr>
+                                <tr><td>10</td><td>Veg Thali</td><td>A complete plate with dal, two vegetable dishes, paneer curry, rice, roti, salad, papad and a sweet.</td><td>&#8377;250</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+
+                <!-- Category 4 -->
+                <article class="menu-category" id="north-nonveg">
+                    <h3><span class="num">4</span> North Indian Food &ndash; Non-Vegetarian</h3>
+                    <div class="sub-heading nonveg"><span class="dot nonveg"></span> Non-Vegetarian</div>
+                    <div class="table-wrap">
+                        <table class="menu-table">
+                            <thead>
+                                <tr><th>Sr. No.</th><th>Dish Name</th><th>Food Description</th><th>Price</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>1</td><td>Butter Chicken</td><td>Smoky tandoori chicken pieces in a smooth tomato, butter and cream gravy. Perfect with naan.</td><td>&#8377;280</td></tr>
+                                <tr><td>2</td><td>Chicken Tikka Masala</td><td>Charcoal-grilled chicken tikka tossed in a spiced, lightly creamy masala.</td><td>&#8377;270</td></tr>
+                                <tr><td>3</td><td>Chicken Handi</td><td>Chicken cooked slowly in a clay-style handi with onion, tomato, yogurt and whole spices.</td><td>&#8377;260</td></tr>
+                                <tr><td>4</td><td>Chicken Curry</td><td>Everyday dhaba-style chicken curry with a thick, homely masala and plenty of flavour.</td><td>&#8377;230</td></tr>
+                                <tr><td>5</td><td>Mutton Rogan Josh</td><td>Tender mutton in a deep red Kashmiri-style gravy with aromatic spices.</td><td>&#8377;340</td></tr>
+                                <tr><td>6</td><td>Mutton Masala</td><td>Mutton cooked on slow heat in a rich, spicy onion masala until it falls off the bone.</td><td>&#8377;330</td></tr>
+                                <tr><td>7</td><td>Tandoori Chicken</td><td>Chicken marinated overnight in yogurt and spices, roasted in the tandoor and served with mint chutney.</td><td>&#8377;300</td></tr>
+                                <tr><td>8</td><td>Chicken Kadai</td><td>Chicken stir-fried with capsicum, onion and freshly crushed kadai masala for a bold, rustic taste.</td><td>&#8377;270</td></tr>
+                                <tr><td>9</td><td>Egg Curry</td><td>Boiled eggs simmered in a spiced onion-tomato gravy. Light, comforting and budget-friendly.</td><td>&#8377;150</td></tr>
+                                <tr><td>10</td><td>Non-Veg Thali</td><td>A hearty meal of chicken curry, egg curry, dal, rice, roti, salad, papad and a sweet.</td><td>&#8377;320</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+
+                <!-- Category 5 -->
+                <article class="menu-category" id="chinese">
+                    <h3><span class="num">5</span> Chinese Food</h3>
+
+                    <div class="sub-heading"><span class="dot"></span> Vegetarian Chinese Dishes</div>
+                    <div class="table-wrap" style="border-radius:0; margin-bottom:0;">
+                        <table class="menu-table">
+                            <thead>
+                                <tr><th>Sr. No.</th><th>Dish Name</th><th>Food Description</th><th>Price</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>1</td><td>Veg Hakka Noodles</td><td>Wok-tossed noodles with crunchy cabbage, carrot, capsicum and spring onion in light soy seasoning.</td><td>&#8377;130</td></tr>
+                                <tr><td>2</td><td>Schezwan Noodles</td><td>Spicy noodles stir-fried in a hot, garlicky Schezwan sauce with fresh vegetables.</td><td>&#8377;150</td></tr>
+                                <tr><td>3</td><td>Veg Fried Rice</td><td>Fluffy rice fried on high heat with finely chopped vegetables and a hint of pepper.</td><td>&#8377;130</td></tr>
+                                <tr><td>4</td><td>Schezwan Fried Rice</td><td>Fried rice with a fiery Schezwan kick, for those who enjoy bold flavours.</td><td>&#8377;150</td></tr>
+                                <tr><td>5</td><td>Veg Manchurian</td><td>Crisp vegetable dumplings in a tangy, dark Manchurian gravy with garlic and ginger.</td><td>&#8377;160</td></tr>
+                                <tr><td>6</td><td>Gobi Manchurian</td><td>Cauliflower florets fried until crunchy and tossed in a sweet, spicy and tangy sauce.</td><td>&#8377;160</td></tr>
+                                <tr><td>7</td><td>Spring Rolls</td><td>Golden crispy rolls stuffed with seasoned vegetables, served with spicy red chilli sauce.</td><td>&#8377;130</td></tr>
+                                <tr><td>8</td><td>Chilli Paneer</td><td>Paneer cubes tossed with green chilli, onion and capsicum in a savoury soy-based sauce.</td><td>&#8377;190</td></tr>
+                                <tr><td>9</td><td>Veg Momos</td><td>Soft steamed dumplings filled with finely chopped vegetables, served with fiery red chutney.</td><td>&#8377;110</td></tr>
+                                <tr><td>10</td><td>Hot and Sour Soup</td><td>A warming soup with vegetables, pepper and vinegar. Perfect to start a meal, especially on a cool evening.</td><td>&#8377;100</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="sub-heading nonveg"><span class="dot nonveg"></span> Non-Vegetarian Chinese Dishes</div>
+                    <div class="table-wrap">
+                        <table class="menu-table">
+                            <thead>
+                                <tr><th>Sr. No.</th><th>Dish Name</th><th>Food Description</th><th>Price</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>1</td><td>Chicken Hakka Noodles</td><td>Noodles stir-fried with shredded chicken, egg and fresh vegetables on a roaring flame.</td><td>&#8377;170</td></tr>
+                                <tr><td>2</td><td>Chicken Fried Rice</td><td>Wok-fried rice with chicken pieces, scrambled egg and spring onion. A filling favourite.</td><td>&#8377;170</td></tr>
+                                <tr><td>3</td><td>Chicken Manchurian</td><td>Crispy chicken pieces in a glossy, garlicky Manchurian sauce.</td><td>&#8377;210</td></tr>
+                                <tr><td>4</td><td>Chilli Chicken</td><td>Fried chicken tossed with green chillies, capsicum and onion in a spicy soy sauce.</td><td>&#8377;220</td></tr>
+                                <tr><td>5</td><td>Chicken Momos</td><td>Juicy steamed dumplings stuffed with minced chicken, ginger and spring onion.</td><td>&#8377;140</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ===================== ABOUT US ===================== -->
+        <section class="about" id="about">
+            <div class="container">
+                <div class="section-title">
+                    <h2>About Us</h2>
+                    <p>The people and the passion behind your plate</p>
+                </div>
+                <div class="about-grid">
+                    <article class="about-card">
+                        <h3>Our Story</h3>
+                        <p>SK Restaurant began with a simple idea: to serve food that tastes like it was made at home, but with the care and consistency of a proper restaurant. What started as a small kitchen with a handful of recipes has grown into a place where families come back week after week.</p>
+                    </article>
+                    <article class="about-card">
+                        <h3>Our Passion for Cooking</h3>
+                        <p>Cooking is not just our work, it is something we truly enjoy. Our chefs learned many of these recipes from their own families and kitchens, and they still grind masalas, temper spices and simmer gravies the slow way, because that is where real flavour comes from.</p>
+                    </article>
+                    <article class="about-card">
+                        <h3>Quality and Fresh Ingredients</h3>
+                        <p>We never compromise on what goes into the pot. Vegetables are bought fresh every morning, meat and fish are carefully selected, and we use good-quality rice, oil and spices. If an ingredient is not good enough to serve our own family, it does not enter our kitchen.</p>
+                    </article>
+                    <article class="about-card">
+                        <h3>Customer Satisfaction</h3>
+                        <p>Our guests are the reason we are here. We listen to feedback, adjust spice levels to suit your taste and keep our prices fair, so that a meal at SK Restaurant is something everyone can enjoy often, not just on special occasions.</p>
+                    </article>
+                    <article class="about-card">
+                        <h3>A Memorable Dining Experience</h3>
+                        <p>Our goal is simple: when you leave, you should feel full, happy and already planning your next visit. Birthdays, family lunches, a quiet dinner or a celebration with friends, we would be proud to be part of your moments.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== SPECIALITIES ===================== -->
+        <section class="specialities" id="specialities">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Our Specialities</h2>
+                    <p>What makes SK Restaurant special</p>
+                </div>
+                <div class="spec-grid">
+                    <div class="spec">
+                        <span class="icon">🥞</span>
+                        <h3>Authentic South Indian Cuisine</h3>
+                        <p>From crisp dosas to spicy Chettinad curries.</p>
+                    </div>
+                    <div class="spec">
+                        <span class="icon">🍛</span>
+                        <h3>Traditional North Indian Dishes</h3>
+                        <p>Rich gravies, tandoori items and fresh rotis and parathas.</p>
+                    </div>
+                    <div class="spec">
+                        <span class="icon">🍜</span>
+                        <h3>Delicious Chinese Cuisine</h3>
+                        <p>Noodles, fried rice, Manchurian and momos in Indian-Chinese style.</p>
+                    </div>
+                    <div class="spec">
+                        <span class="icon">🔥</span>
+                        <h3>Freshly Prepared Meals</h3>
+                        <p>Cooked to order and served piping hot.</p>
+                    </div>
+                    <div class="spec">
+                        <span class="icon">💰</span>
+                        <h3>Affordable Food Prices</h3>
+                        <p>Generous portions at honest prices.</p>
+                    </div>
+                    <div class="spec">
+                        <span class="icon">🍽️</span>
+                        <h3>Family Dining Experience</h3>
+                        <p>A comfortable space for children, parents and grandparents alike.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== GALLERY ===================== -->
+        <section class="gallery" id="gallery">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Food Gallery</h2>
+                    <p>A small taste of what is waiting for you at our table</p>
+                </div>
+                <!-- Replace each src with your own photo, for example: src="images/dosa.jpg" -->
+                <div class="gallery-grid">
+                    <figure>
+                        <img src="https://placehold.co/600x450/b5361d/ffffff?text=South+Indian+Dosa" alt="Crispy golden South Indian dosa served with chutney and sambar">
+                        <figcaption>South Indian Dosa</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="https://placehold.co/600x450/7a1f1f/ffffff?text=Idli+and+Sambar" alt="Soft steamed idlis served with hot sambar and coconut chutney">
+                        <figcaption>Idli and Sambar</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="https://placehold.co/600x450/c9840f/ffffff?text=Chicken+Biryani" alt="Aromatic chicken biryani with basmati rice and spices">
+                        <figcaption>Chicken Biryani</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="https://placehold.co/600x450/d9731a/ffffff?text=Paneer+Butter+Masala" alt="Creamy paneer butter masala in a bowl">
+                        <figcaption>Paneer Butter Masala</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="https://placehold.co/600x450/a32d1a/ffffff?text=Butter+Chicken" alt="Rich butter chicken in a creamy tomato gravy">
+                        <figcaption>Butter Chicken</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="https://placehold.co/600x450/4f7a2b/ffffff?text=Veg+Fried+Rice" alt="Colourful vegetable fried rice with carrots and spring onions">
+                        <figcaption>Veg Fried Rice</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="https://placehold.co/600x450/8a5a12/ffffff?text=Hakka+Noodles" alt="Wok-tossed Hakka noodles with fresh vegetables">
+                        <figcaption>Hakka Noodles</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="https://placehold.co/600x450/3b2a22/ffffff?text=Veg+Manchurian" alt="Veg Manchurian balls in a glossy dark sauce">
+                        <figcaption>Veg Manchurian</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================== CONTACT US ===================== -->
+        <section class="contact" id="contact">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Contact Us</h2>
+                    <p>We would love to hear from you. Call, write or simply walk in.</p>
+                </div>
+                <address style="font-style:normal;">
+                    <div class="contact-grid">
+                        <div class="contact-card">
+                            <span class="icon">📍</span>
+                            <h3>Address</h3>
+                            <p><strong>SK RESTAURANT</strong><br>Main Road, Maharashtra, India</p>
+                        </div>
+                        <div class="contact-card">
+                            <span class="icon">📞</span>
+                            <h3>Phone</h3>
+                            <p><a href="tel:+91XXXXXXXXXX">+91 XXXXXXXXXX</a></p>
+                        </div>
+                        <div class="contact-card">
+                            <span class="icon">✉️</span>
+                            <h3>Email</h3>
+                            <p><a href="mailto:skrestaurant@example.com">skrestaurant@example.com</a></p>
+                        </div>
+                        <div class="contact-card">
+                            <span class="icon">🕙</span>
+                            <h3>Opening Hours</h3>
+                            <p>Monday to Sunday<br>10:00 AM to 11:00 PM</p>
+                        </div>
+                    </div>
+                </address>
+                <p class="welcome-note">
+                    Thank you for visiting our website. Whether you are planning a family dinner or a quick bite,
+                    we are ready to welcome you at SK Restaurant.
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===================== FOOTER ===================== -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h3>SK RESTAURANT</h3>
+                    <p><em>"A Perfect Place for Delicious Food"</em></p>
+                </div>
+                <div>
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#menu">Menu</a></li>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#gallery">Gallery</a></li>
+                        <li><a href="#contact">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Contact Information</h4>
+                    <p>
+                        Main Road, Maharashtra, India<br>
+                        Phone: +91 XXXXXXXXXX<br>
+                        Email: skrestaurant@example.com
+                    </p>
+                </div>
+                <div>
+                    <h4>Opening Hours</h4>
+                    <p>Monday to Sunday<br>10:00 AM to 11:00 PM</p>
+                </div>
+            </div>
+            <p class="thanks">
+                Thank you for choosing SK Restaurant. We look forward to serving you delicious food and creating wonderful memories.
+            </p>
+            <p class="copyright">&copy; 2026 SK RESTAURANT. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>
